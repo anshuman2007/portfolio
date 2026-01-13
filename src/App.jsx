@@ -54,7 +54,11 @@ export default function App() {
           onMouseDown={(e) => startDrag(e, id)}
         >
           <span className="text-green-300 text-xs font-mono tracking-wide">{title}</span>
-          <button onClick={() => setWindows(w => ({ ...w, [id]: { ...w[id], open: false } }))} className="w-4 h-4 bg-red-800 hover:bg-red-700 text-red-300 text-xs flex items-center justify-center">×</button>
+          <button 
+            onMouseDown={(e) => e.stopPropagation()}
+            onClick={(e) => { e.stopPropagation(); setWindows(w => ({ ...w, [id]: { ...w[id], open: false } })); }} 
+            className="w-4 h-4 bg-red-800 hover:bg-red-700 text-red-300 text-xs flex items-center justify-center"
+          >×</button>
         </div>
         <div className="p-4 text-green-100 text-sm font-mono">{children}</div>
       </div>
