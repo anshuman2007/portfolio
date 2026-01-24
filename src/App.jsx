@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react';
+import FifaCard from './components/FifaCard';
 
 export default function App() {
   const [windows, setWindows] = useState({
@@ -88,6 +89,9 @@ export default function App() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 border border-green-500 rounded-full" />
         <div className="absolute top-1/2 left-0 right-0 h-px bg-green-500" />
       </div>
+
+      {/* FIFA Card */}
+      <FifaCard />
 
       {/* Sidebar */}
       <div className="absolute left-0 top-0 bottom-0 w-20 bg-green-950/80 border-r border-green-800 flex flex-col py-4 gap-2 z-50">
