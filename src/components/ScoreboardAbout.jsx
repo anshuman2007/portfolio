@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from 'react';
+import useTextScramble from '../hooks/useTextScramble';
 
 const COLORS = [
   { name: 'green', hex: '#22c55e' },
@@ -126,11 +127,12 @@ function ColorPicker({ accentColor, setAccentColor, isDark, borderColor }) {
 
 export default function ScoreboardAbout({ onBack, isMuted, toggleSound }) {
   const [accentColor, setAccentColor] = useState('#22c55e');
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(true);
+  const { text: scrambledName } = useTextScramble('ANSHUMAN MAHALLEY');
 
   const bg = isDark ? '#111' : '#ffffff';
-  const bodyText = isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.7)';
-  const highlightText = isDark ? '#ffffff' : '#000000';
+  const bodyText = isDark ? '#ffffff' : '#000000';
+  const highlightText = accentColor;
   const borderAccent = accentColor + '80';
   const borderLight = accentColor + '4D';
   const mutedText = isDark ? '#4b5563' : '#9ca3af';
@@ -181,7 +183,7 @@ export default function ScoreboardAbout({ onBack, isMuted, toggleSound }) {
             className="font-pixel text-center text-lg md:text-2xl leading-relaxed transition-colors duration-300"
             style={{ color: accentColor }}
           >
-            ANSHUMAN MAHALLEY
+            {scrambledName}
           </h1>
 
           {/* Toolbar */}
@@ -247,7 +249,7 @@ export default function ScoreboardAbout({ onBack, isMuted, toggleSound }) {
               </li>
               <li>
                 research at the intersection of{' '}
-                <span style={{ color: highlightText }}>ai agents & memory</span>
+ai agents & memory
               </li>
             </ul>
           </div>
@@ -269,12 +271,7 @@ export default function ScoreboardAbout({ onBack, isMuted, toggleSound }) {
                 , shipped everything from internal AB testing platforms, automating sales signals generation using LLMs and data labeling workflows for HITL workflows
               </li>
               <li>worked across product analytics, data science & product management roles from series A to enterprise companies</li>
-              <li>
-                studied statistics at{' '}
-                <AnimatedLink href="https://master.stat.ucla.edu/" highlightColor={highlightText}>
-                  ucla
-                </AnimatedLink>
-              </li>
+              <li>studied statistics at ucla</li>
             </ul>
           </div>
         </div>
