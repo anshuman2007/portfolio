@@ -8,6 +8,11 @@
   box-sizing: border-box;
 }
 
+::selection {
+  background: var(--accent, #22c55e);
+  color: var(--selection-text, #111);
+}
+
 body {
   overflow: hidden;
 }

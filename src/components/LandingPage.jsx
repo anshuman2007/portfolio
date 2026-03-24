@@ -1,21 +1,7 @@
-import { useEffect, useState, useRef } from 'react';
-import finalScreenshot from '../assets/final_screenshot.png';
-import audioClip from '../assets/audio_clip.mp3';
+import { useEffect } from 'react';
+import finalScreenshot from '../assets/fifa_updated.png';
 
-export default function LandingPage({ onEnter }) {
-  const [isMuted, setIsMuted] = useState(true);
-  const audioRef = useRef(null);
-
-  useEffect(() => {
-    const audio = new Audio(audioClip);
-    audio.loop = true;
-    audioRef.current = audio;
-    return () => {
-      audio.pause();
-      audio.src = '';
-    };
-  }, []);
-
+export default function LandingPage({ onEnter, isMuted, toggleSound }) {
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Enter') onEnter();
@@ -23,19 +9,6 @@ export default function LandingPage({ onEnter }) {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onEnter]);
-
-  const toggleSound = (e) => {
-    e.stopPropagation();
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    if (isMuted) {
-      audio.play();
-    } else {
-      audio.pause();
-    }
-    setIsMuted(!isMuted);
-  };
 
   return (
     <div
