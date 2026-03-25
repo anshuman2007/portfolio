@@ -5,8 +5,8 @@
 Personal portfolio site for Anshuman Mahalley, a Product Manager based in Los Angeles.
 The site prioritizes **design over content** — it's a creative experiment and a showcase for recruiters/peers.
 
-- **Stack**: React 18 + Vite + Tailwind CSS
-- **Deployment**: Vercel via Git push auto-deploy (branch pushes create preview deployments)
+- **Stack**: React 18 + Vite + Tailwind CSS (JSX, no TypeScript)
+- **Deployment**: Vercel via Git push auto-deploy
 - **Dev server**: `npm run dev` → localhost
 
 ## Design Direction
@@ -18,53 +18,70 @@ The site draws from **1990s FIFA video game title screens** — pixelated, dithe
 Key visual elements:
 - **Dithered/pixelated backgrounds** inspired by 16-bit era FIFA games
 - **Bold, blocky typography** — large name treatment in the style of FIFA International Soccer (1993)
-- **Limited color palette** — dark backgrounds, stadium greens, bold reds/whites for text
 - **Monospace/pixel fonts** for secondary text
-- **"Press Enter" interaction** — keyboard-driven navigation between pages
+- **Keyboard-driven navigation** — Enter, ESC, arrow keys, letter shortcuts
 - **Minimal animations** — subtle, purposeful, no flashy transitions
+- **Sound design** — key press sounds on interactions, optional background music
 
 ### Inspiration Sources
 
-- `/inspo/FIFAInternationalSoccer_title.png` — 1993 FIFA title screen (dithered stadium, bold type)
-- `/inspo/Gemini_Generated_Image_*.png` — Mockup of landing page with "ANSHU EST 2000" treatment
-- [ryOS](https://github.com/ryokun6/ryos) — Retro OS aesthetic, window management, pixel art
-- [Alana Goyal](https://www.alanagoyal.com/) — Minimal, content-first, clean typography
-- [Virgil Abloh Archive](https://www.virgilabloh.com/) — Bold editorial, Helvetica, archival feel
+- `/inspo/FIFAInternationalSoccer_title.png` — 1993 FIFA title screen
+- [ryOS](https://github.com/ryokun6/ryos) — Retro OS aesthetic, pixel art
+- [Alana Goyal](https://www.alanagoyal.com/) — Minimal, content-first
+- [Virgil Abloh Archive](https://www.virgilabloh.com/) — Bold editorial, archival feel
 
-### Site Structure (MVP)
+## Current Architecture
 
-1. **Landing page** — Full-screen retro FIFA title screen
-   - Dithered stadium background
-   - Bold "ANSHU" / "EST 2000" name treatment
-   - "Press ENTER." prompt at bottom
-   - Copyright line: "© 2000 ANSHU"
-2. **About/Main page** — Reached by pressing Enter
-   - Minimal about-me content
-   - Links: LinkedIn, email, Goodreads
-   - Retro styling consistent with landing page
-3. **FIFA card** — Not in MVP, can be added later
+### Navigation Flow
+1. **Landing page** (`LandingPage.jsx`) — Full-screen FIFA title screen, press Enter to continue
+2. **Card Carousel** (`CardCarousel.jsx`) — Stacked card deck with D-pad arrow navigation
+   - **About card** (`AboutCard.jsx`) — Bio, links, text scramble animation on name
+   - **Experience card** (`ExperienceCard.jsx`) — Placeholder, content TBD
+
+### Key Components
+| Component | Purpose |
+|-----------|---------|
+| `App.jsx` | Root router (landing ↔ carousel), audio state |
+| `CardCarousel.jsx` | Card stack, animation state machine, theme state |
+| `Toolbar.jsx` | Color picker, dark/light toggle, sound toggle |
+| `DPadNav.jsx` | Pixel keycap arrow buttons with 3D press effect + sound |
+| `useTextScramble.js` | Soulwire-style character scramble animation hook |
+
+### Theming System
+- **5 accent colors**: green, red, blue, purple, orange (state in CardCarousel)
+- **Dark/light mode** (dark default)
+- CSS custom properties: `--accent`, `--selection-text`
+- All components receive `accentColor` + `isDark` as props
+
+### Keyboard Controls
+| Key | Action |
+|-----|--------|
+| Enter | Landing → Carousel |
+| ESC | Carousel → Landing |
+| ← / → | Navigate between cards (also D-pad click) |
+| L / E / G | Open LinkedIn / Email / Goodreads (About card only) |
+
+### Unused Files (kept for reference)
+`ScoreboardAbout.jsx`, `AboutPage.jsx`, `ExperiencePage.jsx`, `FifaCard.jsx` — previous implementations, not wired into current flow.
 
 ## Workflow Rules
 
 ### Design-First Process
-1. **Propose designs before implementing** — Describe the approach, reference inspo, get confirmation
+1. **Propose designs before implementing** — Describe the approach, get confirmation
 2. **Ask for confirmation before pushing** — Never push to remote without explicit approval
-3. **Preview locally first** — User will run `npm run dev` to review changes before any deploy
+3. **Preview locally first** — User will run `npm run dev` to review changes before deploy
 4. **Iterate based on feedback** — User will review and request changes
 
 ### Code Conventions
 - React functional components with hooks
-- Tailwind CSS for styling
-- Keep components in `src/components/`
-- Assets in `src/assets/`
-- No TypeScript (project uses JSX)
-- Open to adding libraries (Framer Motion, GSAP, pixel font packages, etc.) as needed
+- Tailwind CSS for styling (inline styles for dynamic theme values)
+- Components in `src/components/`, assets in `src/assets/`, hooks in `src/hooks/`
+- Open to adding libraries as needed
 
 ### Git Workflow
-- Work on feature branches, not main
 - Commit with clear messages
 - User will confirm before any `git push`
-- Vercel auto-deploys on push to main; branch pushes create preview URLs
+- Vercel auto-deploys on push to main
 
 ## About the User
 

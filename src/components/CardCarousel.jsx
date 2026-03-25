@@ -22,6 +22,8 @@ function getCardStyle(stackPosition, animDirection) {
     width: '100%',
     transformOrigin: 'top left',
     pointerEvents: stackPosition === 0 ? 'auto' : 'none',
+    overflow: stackPosition === 0 ? 'visible' : 'hidden',
+    maxHeight: stackPosition === 0 ? 'none' : '100%',
   };
 
   // --- RIGHT animation: top card flies out, others shift forward ---
@@ -186,7 +188,7 @@ export default function CardCarousel({ onBack, isMuted, toggleSound }) {
 
   return (
     <div
-      className="min-h-screen w-screen flex flex-col items-center justify-center p-6 md:p-12 overflow-hidden transition-colors duration-300"
+      className="h-screen w-screen flex flex-col items-center justify-start pt-12 px-6 md:px-12 pb-12 overflow-y-auto overflow-x-hidden transition-colors duration-300"
       style={{ backgroundColor: bg }}
     >
       {/* Toolbar above the stack */}
