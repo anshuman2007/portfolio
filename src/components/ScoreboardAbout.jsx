@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from 'react';
 import useTextScramble from '../hooks/useTextScramble';
+import DPadNav from './DPadNav';
 
 const COLORS = [
   { name: 'green', hex: '#22c55e' },
@@ -125,7 +126,7 @@ function ColorPicker({ accentColor, setAccentColor, isDark, borderColor }) {
   );
 }
 
-export default function ScoreboardAbout({ onBack, isMuted, toggleSound }) {
+export default function ScoreboardAbout({ onBack, onNavigate, isMuted, toggleSound }) {
   const [accentColor, setAccentColor] = useState('#22c55e');
   const [isDark, setIsDark] = useState(true);
   const { text: scrambledName } = useTextScramble('ANSHUMAN MAHALLEY');
@@ -312,9 +313,18 @@ ai agents & memory
         </div>
       </div>
 
+      {/* D-Pad Navigation */}
+      <DPadNav
+        onLeft={null}
+        onRight={onNavigate ? () => onNavigate('experience') : null}
+        accentColor={accentColor}
+        isDark={isDark}
+        currentLabel="ABOUT"
+      />
+
       {/* Press ESC */}
       <span
-        className="font-pixel text-[8px] md:text-[10px] animate-blink cursor-pointer mt-8 transition-colors duration-300"
+        className="font-pixel text-[8px] md:text-[10px] animate-blink cursor-pointer mt-4 transition-colors duration-300"
         style={{ color: mutedText }}
         onClick={onBack}
       >

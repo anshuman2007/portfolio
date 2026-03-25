@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import LandingPage from './components/LandingPage';
-import AboutPage from './components/AboutPage';
+import CardCarousel from './components/CardCarousel';
 import audioClip from './assets/audio_clip.mp3';
 
 export default function App() {
@@ -33,6 +33,7 @@ export default function App() {
   };
 
   const navigate = (page) => {
+    if (transitioning) return;
     setTransitioning(true);
     setTimeout(() => {
       setCurrentPage(page);
@@ -46,13 +47,13 @@ export default function App() {
     >
       {currentPage === 'landing' && (
         <LandingPage
-          onEnter={() => navigate('about')}
+          onEnter={() => navigate('carousel')}
           isMuted={isMuted}
           toggleSound={toggleSound}
         />
       )}
-      {currentPage === 'about' && (
-        <AboutPage
+      {currentPage === 'carousel' && (
+        <CardCarousel
           onBack={() => navigate('landing')}
           isMuted={isMuted}
           toggleSound={toggleSound}
