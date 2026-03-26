@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import useTextScramble from '../hooks/useTextScramble';
+import Toolbar from './Toolbar';
 
 function AnimatedLink({ href, children, highlightColor }) {
   return (
@@ -15,10 +16,10 @@ function AnimatedLink({ href, children, highlightColor }) {
   );
 }
 
-export default function AboutCard({ accentColor, isDark, isActive }) {
+export default function AboutCard({ accentColor, setAccentColor, isDark, setIsDark, isMuted, toggleSound, isActive }) {
   const { text: scrambledName } = useTextScramble('ANSHUMAN MAHALLEY');
 
-  const bodyText = isDark ? '#ffffff' : '#000000';
+  const bodyText = isDark ? '#d9d9d9' : '#000000';
   const highlightText = accentColor;
   const borderAccent = accentColor + '80';
   const borderLight = accentColor + '4D';
@@ -37,25 +38,33 @@ export default function AboutCard({ accentColor, isDark, isActive }) {
 
   return (
     <div
-      className="border-2 p-8 md:p-12 w-full transition-colors duration-300"
+      className="w-full p-4 md:p-8 transition-colors duration-300"
       style={{
-        borderColor: borderAccent,
-        backgroundColor: isDark ? '#111' : '#ffffff',
+        borderColor: 'transparent',
+        backgroundColor: 'transparent',
       }}
     >
-      {/* Name */}
-      <div className="flex items-center justify-center mb-8">
+      {/* Name + Toolbar */}
+      <div className="flex items-center justify-between mb-8">
         <h1
-          className="font-pixel text-center text-lg md:text-2xl leading-relaxed transition-colors duration-300"
+          className="font-pixel text-lg md:text-2xl transition-colors duration-300"
           style={{ color: accentColor }}
         >
           {scrambledName}
         </h1>
+        <Toolbar
+          accentColor={accentColor}
+          setAccentColor={setAccentColor}
+          isDark={isDark}
+          setIsDark={setIsDark}
+          isMuted={isMuted}
+          toggleSound={toggleSound}
+        />
       </div>
 
       {/* Divider */}
       <div
-        className="border-t-2 mb-8 transition-colors duration-300"
+        className="border-t mb-8 transition-colors duration-300"
         style={{ borderColor: borderLight }}
       />
 
@@ -64,7 +73,7 @@ export default function AboutCard({ accentColor, isDark, isActive }) {
         className="text-[10px] md:text-sm leading-loose space-y-8 transition-colors duration-300"
         style={{ color: bodyText, fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace' }}
       >
-        {/* Currently */}
+        {/* About Me */}
         <div>
           <h2
             className="font-pixel mb-4 transition-colors duration-300"
@@ -72,53 +81,53 @@ export default function AboutCard({ accentColor, isDark, isActive }) {
           >
             ABOUT ME
           </h2>
-          <ul className="space-y-3 list-none">
+          <p className="mb-4">
+            i&apos;m a product manager interested in applied ai research, building consumer products, and designing software that feels good to use.
+          </p>
+          <ul className="space-y-3 list-none [&>li]:pl-[2ch] [&>li]:[text-indent:-2ch]">
             <li>
-              product manager at{' '}
+              * product manager at{' '}
               <AnimatedLink href="https://creators.tixr.com/products/tixr" highlightColor={highlightText}>
                 tixr
               </AnimatedLink>
-              , building consumer products for live entertainment - memberships, benefits, & loyalty experiences for sports teams & their fans
+              {' '}&mdash; building benefits & loyalty products for live entertainment fans
             </li>
             <li>
-              finished my{' '}
-              <AnimatedLink href="https://master.stat.ucla.edu/" highlightColor={highlightText}>
-                ms in applied statistics
+              * previously led product at{' '}
+              <AnimatedLink href="https://www.zoominfo.com/" highlightColor={highlightText}>
+                zoominfo
               </AnimatedLink>
-              {' '}at <span style={{ color: highlightText }}>ucla</span>, where i wrote my master&apos;s thesis on fraud detection with asymmetric costs
+              {' '}&mdash; automated sales signal generation using llms and built internal tooling for data editing & enrichment
             </li>
             <li>
-              research at the intersection of{' '}
-ai agents & memory
+              * bs + ms in{' '}
+              <AnimatedLink href="https://master.stat.ucla.edu/" highlightColor={highlightText}>
+                applied statistics
+              </AnimatedLink>
+              {' '}from <span style={{ color: highlightText }}>ucla</span>
             </li>
           </ul>
         </div>
 
-        {/* Previously */}
+        {/* What I'm Into */}
         <div>
           <h2
             className="font-pixel mb-4 transition-colors duration-300"
             style={{ color: accentColor }}
           >
-            PREVIOUSLY
+            WHAT I&apos;M INTO
           </h2>
-          <ul className="space-y-3 list-none">
-            <li>
-              data product manager at{' '}
-              <AnimatedLink href="https://www.zoominfo.com/" highlightColor={highlightText}>
-                zoominfo
-              </AnimatedLink>
-              , shipped everything from internal AB testing platforms, automating sales signals generation using LLMs and data labeling workflows for HITL workflows
-            </li>
-            <li>worked across product analytics, data science & product management roles from series A to enterprise companies</li>
-            <li>studied statistics at ucla</li>
+          <ul className="space-y-3 list-none [&>li]:pl-[2ch] [&>li]:[text-indent:-2ch]">
+            <li>* applied ai &mdash; curious about agent memory, evals, and retrieval systems. reading papers, not writing them (yet)</li>
+            <li>* design as craft &mdash; learning and building apps (with lots of coffee and claude code)</li>
+            <li>* in my free time, i&apos;m training for an open water swim race or watching the premier league</li>
           </ul>
         </div>
       </div>
 
       {/* Divider */}
       <div
-        className="border-t-2 my-8 transition-colors duration-300"
+        className="border-t my-8 transition-colors duration-300"
         style={{ borderColor: borderLight }}
       />
 

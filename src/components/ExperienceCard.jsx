@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
+import Toolbar from './Toolbar';
+import useTextScramble from '../hooks/useTextScramble';
 import feedback1 from '../assets/feedback1.png';
 import feedback2 from '../assets/feedback2.png';
 import feedback3 from '../assets/feedback3.png';
@@ -9,9 +11,9 @@ const MONO_FONT = 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Libera
 const FRAME_STYLE = 'borderless';
 
 const EXHIBITS = [
-  { src: feedback1, label: 'EXHIBIT 01', source: 'reddit', subject: 'seven stars loyalty presale' },
-  { src: feedback2, label: 'EXHIBIT 02', source: 'instagram dm', subject: 'presale fan reaction' },
-  { src: feedback3, label: 'EXHIBIT 03', source: 'direct feedback', subject: 'benefits & auto-unlock' },
+  { src: feedback3, label: 'user feedback (i didn\'t pay these people)' },
+  { src: feedback2, label: 'user feedback (i didn\'t pay these people)' },
+  { src: feedback1, label: 'user feedback (i didn\'t pay these people)' },
 ];
 
 // ──── Evidence Exhibit Frame ────
@@ -33,11 +35,7 @@ function EvidenceFrame({ exhibit, fading, onNext, exhibitIndex, total, accentCol
         className="mt-3 mb-3 border overflow-hidden transition-opacity duration-200"
         style={{ borderColor: borderLight, backgroundColor: '#000', opacity: fading ? 0 : 1 }}
       >
-        <img src={exhibit.src} alt={exhibit.subject} className="w-full max-h-[300px] object-contain" draggable={false} />
-      </div>
-      <div className="text-[8px] md:text-[10px] space-y-1 mb-3" style={{ fontFamily: MONO_FONT }}>
-        <p><span className="font-pixel" style={{ color: accentColor }}>SOURCE: </span><span style={{ color: bodyText }}>{exhibit.source}</span></p>
-        <p><span className="font-pixel" style={{ color: accentColor }}>RE: </span><span style={{ color: bodyText }}>{exhibit.subject}</span></p>
+        <img src={exhibit.src} alt={exhibit.label} className="w-full max-h-[300px] object-contain" draggable={false} />
       </div>
       <div className="flex items-center justify-between">
         <span className="font-pixel text-[8px] md:text-[10px]" style={{ color: bodyText, opacity: 0.5 }}>
@@ -52,13 +50,14 @@ function EvidenceFrame({ exhibit, fading, onNext, exhibitIndex, total, accentCol
 }
 
 // ──── MAIN COMPONENT ────
-export default function ExperienceCard({ accentColor, isDark, isActive }) {
+export default function ExperienceCard({ accentColor, setAccentColor, isDark, setIsDark, isMuted, toggleSound, isActive }) {
+  const { text: scrambledTitle } = useTextScramble('EXPERIENCE');
   const [exhibitIndex, setExhibitIndex] = useState(0);
   const [fading, setFading] = useState(false);
   const fadeTimer = useRef(null);
 
-  const bodyText = isDark ? '#ffffff' : '#000000';
-  const mutedText = isDark ? '#6b7280' : '#9ca3af';
+  const bodyText = isDark ? '#d9d9d9' : '#000000';
+  const mutedText = isDark ? '#a3a3a3' : '#9ca3af';
   const borderAccent = accentColor + '80';
   const borderLight = accentColor + '4D';
 
@@ -100,12 +99,22 @@ export default function ExperienceCard({ accentColor, isDark, isActive }) {
         backgroundColor: isBorderless ? 'transparent' : (isDark ? '#111' : '#ffffff'),
       }}
     >
-      <h1
-        className="font-pixel text-lg md:text-2xl mb-8 transition-colors duration-300"
-        style={{ color: accentColor }}
-      >
-        EXPERIENCE
-      </h1>
+      <div className="flex items-center justify-between mb-8">
+        <h1
+          className="font-pixel text-lg md:text-2xl transition-colors duration-300"
+          style={{ color: accentColor }}
+        >
+          {scrambledTitle}
+        </h1>
+        <Toolbar
+          accentColor={accentColor}
+          setAccentColor={setAccentColor}
+          isDark={isDark}
+          setIsDark={setIsDark}
+          isMuted={isMuted}
+          toggleSound={toggleSound}
+        />
+      </div>
 
       <div className="border-t mb-10 transition-colors duration-300" style={{ borderColor: borderLight }} />
 

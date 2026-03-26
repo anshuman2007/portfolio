@@ -21,7 +21,7 @@ function playKeySound() {
   audio.play();
 }
 
-function DPadButton({ direction, onClick, disabled, accentColor, isDark, forcePressed }) {
+export function DPadButton({ direction, onClick, disabled, accentColor, isDark, forcePressed }) {
   const [pressed, setPressed] = useState(false);
   const isActive = pressed || forcePressed;
 
